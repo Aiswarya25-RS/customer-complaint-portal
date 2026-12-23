@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register and track customer complaints." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">L</span><span>L&T <small>Customer Care</small></span></a>
+    <span class="demo-tag">DEMO PORTAL</span>
+  </header>
+  <main class="shell" id="home">
+    <section class="intro">
+      <div><p class="eyebrow">WE ARE HERE TO HELP</p><h1>How can we help<br /><span>you today?</span></h1><p class="intro-copy">Submit a concern or check the latest status of a complaint. Our support team is ready to assist.</p></div>
+      <div class="intro-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-card">CARE<br /><strong>24/7</strong></div></div>
+    </section>
+    <section class="stats" aria-label="Complaint summary">
+      <article><span class="stat-icon">▤</span><div><strong id="totalCount">—</strong><small>Total complaints</small></div></article>
+      <article><span class="stat-icon orange">◷</span><div><strong id="openCount">—</strong><small>Open complaints</small></div></article>
+      <article><span class="stat-icon green">✓</span><div><strong id="resolvedCount">—</strong><small>Resolved</small></div></article>
+    </section>
+    <section class="content-grid">
+      <section class="panel form-panel">
+        <div class="section-heading"><div><p class="eyebrow">NEW REQUEST</p><h2>Register a complaint</h2></div><span class="step-number">01</span></div>
+        <form id="complaintForm">
+          <label>Full name<input name="customer" placeholder="Enter your name" required /></label>
+          <label>Email address<input name="email" type="email" placeholder="name@example.com" required /></label>
+          <label>Complaint category<select name="category" required><option value="">Select a category</option><option>Product quality</option><option>Delivery</option><option>Billing</option><option>Service</option><option>Other</option></select></label>
+          <label>Subject<input name="subject" placeholder="Briefly describe the issue" required /></label>
+          <label>Complaint details<textarea name="description" rows="4" placeholder="Tell us what happened..." required></textarea></label>
+          <button class="primary-button" type="submit">Submit complaint <span>→</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+      <section class="panel track-panel">
+        <div class="section-heading"><div><p class="eyebrow">TRACK YOUR REQUEST</p><h2>Complaint status</h2></div><span class="step-number">02</span></div>
+        <p class="muted">Enter the complaint reference number received after submission.</p>
+        <form id="trackForm" class="track-form"><input name="complaintId" placeholder="Example: LNT-1001" required /><button type="submit" aria-label="Track complaint">→</button></form>
+        <div id="trackResult" class="track-result empty-state">Your complaint details will appear here.</div>
+        <div class="recent-heading"><h3>Recent complaints</h3><button id="refreshButton" class="text-button" type="button">Refresh ↻</button></div>
+        <div id="complaintList" class="complaint-list"><p class="muted">Loading complaints...</p></div>
+      </section>
+    </section>
+    <footer>Customer Complaint Portal <span>•</span> Sample application for CI/CD demonstration</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

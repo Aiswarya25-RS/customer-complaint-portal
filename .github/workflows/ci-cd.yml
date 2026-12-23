@@ -1,0 +1,60 @@
+name: Customer Complaint Portal CI-CD
+
+on:
+  pull_request:
+    branches: [dev, test, main]
+  push:
+    branches: [dev, test, main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI - Install and build checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Check JavaScript syntax
+        run: npm run check
+
+  verification:
+    name: Verification - Automated tests
+    runs-on: ubuntu-latest
+    needs: ci
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install
+      - name: Run API tests
+        run: npm test
+
+  cd:
+    name: CD - Deploy to production
+    runs-on: ubuntu-latest
+    needs: [ci, verification]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - name: Trigger production deployment
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "Production approval passed, but RENDER_DEPLOY_HOOK_URL is not configured. Add it in repository Actions secrets to enable deployment."
+          else
+            curl --fail --request POST "$RENDER_DEPLOY_HOOK_URL"
+          fi
